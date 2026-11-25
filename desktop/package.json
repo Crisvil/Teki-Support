@@ -1,0 +1,90 @@
+{
+  "name": "teki-support",
+  "productName": "TEKI SUPPORT",
+  "version": "0.5.6",
+  "description": "TEKI SUPPORT - chat group server for technical support engineers",
+  "author": "TEKI SUPPORT <teki@localhost>",
+  "homepage": "http://localhost:3000",
+  "license": "MIT",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "docx": "^9.0.0",
+    "express": "^4.21.0",
+    "nodemailer": "^6.10.1",
+    "pdfkit": "^0.15.0",
+    "selfsigned": "^2.4.1",
+    "socket.io": "^4.8.0"
+  },
+  "devDependencies": {
+    "electron": "45.2.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.teki.support",
+    "productName": "TEKI SUPPORT",
+    "copyright": "TEKI SUPPORT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "server/**/*",
+      "!server/test/**",
+      "!server/data/**",
+      "!server/.env",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "TEKI-SUPPORT-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TEKI SUPPORT",
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Network;Chat",
+      "maintainer": "TEKI SUPPORT <teki@localhost>",
+      "synopsis": "Chat group server for technical support engineers",
+      "artifactName": "TEKI-SUPPORT-${version}-${arch}.${ext}",
+      "executableName": "teki-support"
+    },
+    "deb": {
+      "depends": [
+        "libnotify4",
+        "libxtst6",
+        "libnss3"
+      ]
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "http://localhost:3000/downloads/"
+      }
+    ]
+  }
+}

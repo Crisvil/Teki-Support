@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEKI SUPPORT</title>
+  <link rel="icon" type="image/svg+xml" href="assets/teki-icon-small.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/teki-icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/teki-icon-16.png">
+  <link rel="apple-touch-icon" href="assets/teki-icon-180.png">
+  <meta name="theme-color" content="#1d2433">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('teki-theme') || 'modern'; } catch (e) {}</script>
+  <link rel="stylesheet" href="style.css?v=55">
+</head>
+<body>
+  <div id="login" class="login">
+    <div class="card">
+      <h1 class="brand"><img class="logo-light" src="assets/teki-logo-light.svg" alt="TEKI SUPPORT"><img class="logo-dark" src="assets/teki-logo-dark.svg" alt="TEKI SUPPORT"></h1>
+      <p class="sub">Chat group server for Agentic AI integration support</p>
+      <div class="authtabs">
+        <button type="button" data-auth="signin" class="active">Sign in</button>
+        <button type="button" data-auth="signup">Create account</button>
+      </div>
+
+      <form id="signinForm" class="authform">
+        <label>Username<input id="inUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label>Password<input id="inPass" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <p class="hint center"><a href="#" data-goto="forgot">Forgot password?</a></p>
+        <p class="hint center">No account yet? <a href="#" data-goto="signup">Create one</a></p>
+      </form>
+
+      <form id="forgotForm" class="authform hidden">
+        <p class="hint" style="margin:0">Enter your username or verified email. If it matches an account, we email a 6-digit reset code.</p>
+        <label>Username or email<input id="fUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <button type="submit">Email me a reset code</button>
+        <p class="hint center"><a href="#" data-goto="signin">Back to sign in</a> · <a href="#" id="fHaveCode">I have a code</a></p>
+      </form>
+
+      <form id="resetForm" class="authform hidden">
+        <p class="hint" id="resetHint" style="margin:0">Enter the 6-digit code from the email and choose a new password.</p>
+        <label>Reset code<input id="rCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required></label>
+        <label>New password<input id="rPass" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="hint">At least 8 characters with letters and numbers.</p>
+        <button type="submit">Set new password</button>
+        <p class="hint center"><a href="#" data-goto="signin">Back to sign in</a></p>
+      </form>
+
+      <form id="signupForm" class="authform hidden">
+        <label>Username<input id="upUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. jdelacruz" minlength="3" maxlength="20" required></label>
+        <p class="hint">3 to 20 characters: letters, numbers, dot, dash or underscore. You'll sign in with this.</p>
+        <label>Full name<input id="upName" autocomplete="name" placeholder="e.g. Juan Dela Cruz" minlength="3" maxlength="60" required></label>
+        <label><span>Email address <span class="opt" id="emailOpt">(optional)</span></span><input id="upEmail" type="email" autocomplete="email" placeholder="name@company.com"></label>
+        <label>Password<input id="upPass" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input id="upPass2" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="hint">At least 8 characters with letters and numbers. The account is saved on this server only. Nothing is emailed.</p>
+        <button type="submit">Create account</button>
+      </form>
+      <form id="codeForm" class="authform hidden">
+        <p class="hint" id="codeHint" style="margin:0">We emailed a 6-digit sign-in code.</p>
+        <label>Sign-in code<input id="codeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required></label>
+        <button type="submit">Sign in</button>
+        <p class="hint center"><a href="#" id="codeBack">Back</a></p>
+      </form>
+      <p id="authError" class="error hidden"></p>
+    </div>
+  </div>
+
+  <div id="verify" class="login hidden">
+    <div class="card">
+      <h1 class="brand"><img class="logo-light" src="assets/teki-logo-light.svg" alt="TEKI SUPPORT"><img class="logo-dark" src="assets/teki-logo-dark.svg" alt="TEKI SUPPORT"></h1>
+      <p class="sub">Verify your email to use TEKI SUPPORT</p>
+      <form id="vSendForm" class="authform">
+        <label>Email address<input id="vEmail" type="email" required placeholder="name@company.com"></label>
+        <button type="submit" class="ghost">Send code</button>
+      </form>
+      <form id="vCodeForm" class="authform" style="margin-top:12px">
+        <label>6-digit code from the email<input id="vCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required></label>
+        <button type="submit">Verify email</button>
+      </form>
+      <p id="vMsg" class="hint" style="margin-top:10px"></p>
+      <p class="hint center"><a href="#" id="vLogout">Sign out</a></p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="ws"><img src="assets/teki-icon.svg" alt="" width="30" height="30"><span>TEKI <small>SUPPORT</small></span></div>
+      <div class="me">
+        <span class="avwrap me-av" id="meAvatar" title="Change profile picture"></span><input id="avatarInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+        <div><strong id="meName"></strong><div id="meEmail" class="memail"></div></div>
+        <select id="statusSelect" aria-label="My status"></select>
+        <span class="themelabel">Theme</span>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="modern">Modern</option>
+          <option value="skyblue">Sky Blue</option>
+          <option value="darkgray">Dark Gray</option>
+        </select>
+        <div class="mefoot"><span id="meRole" class="role"></span><span><button id="settingsBtn" class="logout" type="button">My settings</button> · <button id="logoutBtn" class="logout" type="button">Sign out</button></span></div>
+      </div>
+      <div class="forumside">
+        <div class="cat">Forum <span class="oncount" id="memCount"></span></div>
+        <div class="ch" data-forum="lobby"><span><span class="chi">🗣️</span> Lobby <span class="muted fs">all members</span></span><span id="lobbyBadge" class="badge hidden"></span></div>
+        <div class="ch" data-forum="topics"><span><span class="chi">📌</span> Topics</span><span id="topicBadge" class="badge hidden"></span></div>
+        <div class="ch" data-forum="members"><span><span class="chi">👥</span> Members</span><span class="muted fs" id="memToggle">show</span></div>
+        <div id="memberList" class="memlist hidden"></div>
+      </div>
+      <nav id="channels"></nav>
+    </aside>
+
+    <main class="chat">
+      <header>
+        <div><strong id="chTitle"></strong> <span id="chTopic" class="muted"></span><div id="chAgent" class="agentline"></div></div>
+        <div class="hdrbtns">
+          <form id="searchForm" class="search"><input id="searchInput" type="search" placeholder="Search messages, tickets, KB..." aria-label="Search"></form>
+          <button id="summaryBtn" class="ghost small" type="button" title="AI shift handover summary of the last 24 hours">Summarize</button>
+          <button id="extractBtn" class="ghost small" type="button" title="Find action items in this channel">Extract tasks</button>
+          <a id="chDocs" target="_blank" rel="noopener" class="docs hidden">Vendor docs</a>
+        </div>
+      </header>
+      <section id="forumView" class="forumview hidden"></section>
+      <div id="messages" class="messages"></div>
+      <div id="typing" class="typing"></div>
+      <div id="pending" class="pending hidden"></div>
+      <form id="composer" class="composer">
+        <label class="attach" title="Attach a file or screenshot (or paste / drag it here)">&#128206;<input id="fileInput" type="file" multiple hidden></label>
+        <button id="emojiBtn" class="attach emo" type="button" title="Emoji">&#128512;</button>
+        <input id="msgInput" placeholder="Message... (type /help for commands, @name to alert someone)" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <div id="dropHint" class="drophint hidden">Drop files to attach</div>
+    </main>
+
+    <aside class="panel">
+      <div class="tabs">
+        <button data-tab="team" class="active">Team</button>
+        <button data-tab="tasks">Tasks</button>
+        <button data-tab="tickets">Tickets</button>
+        <button data-tab="kb">KB</button>
+        <button data-tab="agents">Agents</button>
+        <button data-tab="security">Security</button>
+        <button data-tab="virustotal">VirusTotal</button>
+        <button data-tab="reports">Reports</button>
+        <button data-tab="admin" id="adminTabBtn" class="hidden">Admin</button>
+      </div>
+      <section id="tab-team" class="tab"></section>
+      <section id="tab-tasks" class="tab hidden">
+        <h3>Actionable tasks <span id="taskCount" class="muted"></span></h3>
+        <form id="taskForm" class="taskform">
+          <input id="tTitle" placeholder="New task, e.g. Renew client SSL certificate" maxlength="140" required>
+          <textarea id="tDesc" rows="2" maxlength="2000" placeholder="Description (what needs to be done)"></textarea>
+          <div class="two">
+            <input id="tGoal" maxlength="300" placeholder="Target goal, e.g. Certificate renewed" aria-label="Target goal">
+            <input id="tDue" type="date" aria-label="Target date">
+            <input id="tTime" type="time" aria-label="Target time">
+          </div>
+          <textarea id="tRec" rows="2" maxlength="2000" placeholder="Recommendation (your next step or advice)"></textarea>
+          <div class="two">
+            <select id="tPriority" aria-label="Priority"><option>Normal</option><option value="Urgent">Urgent</option><option>High</option><option>Low</option></select>
+            <select id="tRepeat" aria-label="Repeat"><option value="">No repeat</option><option value="daily">Repeat daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+            <span></span>
+          </div>
+          <button type="submit" class="small">Add task</button>
+        </form>
+        <div class="filters">
+          <button type="button" class="ghost small active" data-filter="open">Open</button>
+          <button type="button" class="ghost small" data-filter="urgent">Urgent</button>
+          <button type="button" class="ghost small" data-filter="done">Done</button>
+        </div>
+        <div id="taskList"></div>
+        <button id="taskReportBtn" type="button" class="small" style="width:100%;margin-top:10px">Create task report (PDF)</button>
+      </section>
+      <section id="tab-agents" class="tab hidden"></section>
+      <section id="tab-tickets" class="tab hidden">
+        <h3>Tickets <span id="ticketCount" class="muted"></span></h3>
+        <form id="ticketForm" class="taskform"><input id="tkTitle" placeholder="New ticket, e.g. Client VPN keeps dropping" maxlength="200" required><button class="small" type="submit">Open ticket (AI triage)</button></form>
+        <div class="filters"><button type="button" class="ghost small active" data-tfilter="open">Open</button><button type="button" class="ghost small" data-tfilter="mine">Mine</button><button type="button" class="ghost small" data-tfilter="closed">Closed</button></div>
+        <div id="upcoming"></div>
+        <div id="ticketList"></div>
+      </section>
+      <section id="tab-kb" class="tab hidden">
+        <h3>Knowledge base <button id="kbNew" class="small" type="button">New article</button></h3>
+        <input id="kbFilter" type="search" placeholder="Filter articles..." style="width:100%;margin-bottom:6px">
+        <p class="muted">Articles are written automatically by AI when a ticket is closed. Agents use them when answering.</p>
+        <div id="kbList"></div>
+      </section>
+      <section id="tab-security" class="tab hidden"></section>
+      <section id="tab-virustotal" class="tab hidden"></section>
+      <section id="tab-admin" class="tab hidden">
+        <button id="openDash" type="button" class="dashbtn">🖥️ Open Server Dashboard <span id="dashReports" class="badge hidden"></span></button>
+        <h3>📢 Announcement</h3>
+        <form id="annForm" class="taskform card">
+          <input id="annTitle" placeholder="Title, e.g. Network maintenance tonight" maxlength="120" required>
+          <textarea id="annText" rows="3" placeholder="Message for the whole team" maxlength="2000" required></textarea>
+          <div class="two"><input id="annAt" type="datetime-local" title="Leave empty to post now"><label class="muted" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="annEmail"> Email everyone</label><button class="small" type="submit">Post</button></div>
+          <div id="annList"></div>
+        </form>
+        <h3>Users <button id="admRefresh" class="small ghost" type="button">Refresh</button></h3>
+        <div id="admUsers"></div>
+        <details class="card" style="margin-top:8px"><summary><strong>Add a user</strong></summary>
+          <form id="admAdd" class="taskform" style="margin-top:8px">
+            <div class="two"><input id="auUser" placeholder="username" required><input id="auName" placeholder="Full name" required><select id="auRole"><option value="member">Member</option><option value="admin">Admin</option></select></div>
+            <input id="auPass" type="text" placeholder="Temporary password (8+ letters and numbers)" required>
+            <button class="small" type="submit">Create user</button>
+          </form></details>
+        <h3 style="margin-top:14px">Team access (Wi-Fi / LAN)</h3><div id="admNet" class="card"></div>
+        <h3 style="margin-top:14px">Backups <button id="admBackup" class="small" type="button">Back up now</button></h3><div id="admBackups"></div>
+        <h3 style="margin-top:14px">Audit log</h3>
+        <input id="admAuditQ" type="search" placeholder="Filter (e.g. login, settings, @username)" style="width:100%;margin-bottom:6px">
+        <div id="admAudit" class="audit"></div>
+        <button class="small" style="width:100%;margin-top:10px" data-connect="all" type="button">All settings (keys, email, Teams, VirusTotal, SLA, HTTPS, backups)</button>
+      </section>
+      <section id="tab-reports" class="tab hidden">
+        <h3>Actionable task report</h3>
+        <p class="muted" id="autoReportNote"></p>
+        <button id="taskReportBtn2" type="button" class="btn block" style="width:100%">Create task report (PDF) now</button>
+        <div id="reportList" style="margin-top:8px"></div>
+        <button id="weeklyBtn" type="button" class="btn block ghost" style="width:100%">Create weekly performance report (PDF)</button>
+        <p class="muted" id="deliveryNote"></p>
+        <h3 style="margin-top:16px">Engineer status report</h3>
+        <p class="muted">Engineer status, tickets and channel activity as of now.</p>
+        <a id="repDocx" class="btn block ghost" href="#">Download Word (.docx)</a>
+        <a id="repPdf" class="btn block ghost" href="#">Download PDF</a>
+      </section>
+
+      <div class="spotify" id="spotifyBox">
+        <div class="sp-head"><span>Spotify</span><span id="spWho" class="muted"></span></div>
+        <div id="spConnect" class="hidden" style="margin-bottom:6px"><button id="spLogin" class="sp-btn" type="button">Connect Spotify</button> <span id="spNote" class="muted"></span></div>
+        <div id="spPlayer" class="hidden">
+          <div class="player"><img id="spArt" alt=""><div style="min-width:0"><div id="spTrack" class="t">Ready - pick a playlist or press play</div><div id="spArtist" class="a"></div></div></div>
+          <div class="ctrls"><button id="spPrev" title="Previous">&#9198;</button><button id="spToggle" class="play" title="Play/Pause">&#9654;</button><button id="spNext" title="Next">&#9197;</button></div>
+          <div id="spConnectBar" class="spdev hidden"><select id="spDevice" title="Play on"></select><button id="spDevRefresh" class="small ghost" type="button" title="Find devices">&#10227;</button><a id="spOpenApp" class="link" href="spotify:" title="Open the Spotify app">Open Spotify</a></div>
+          <form id="spPlayForm" class="spplay"><input id="spUrl" placeholder="Paste a Spotify playlist/album link"><button class="small" type="submit">Play</button></form>
+        </div>
+        <iframe id="spFrame" title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div style="display:flex;justify-content:space-between;margin-top:4px"><button id="spEdit" class="link" type="button">change playlist</button><button id="spLogout" class="link hidden" type="button">disconnect Spotify</button></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="threadModal" class="modal hidden">
+    <div class="box">
+      <h2><span>Thread <span id="threadCh" class="muted"></span></span><button id="threadClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div id="threadMsgs" class="messages thread"></div>
+      <form id="threadForm" class="composer" style="padding:10px 0 0;border:0">
+        <input id="threadInput" placeholder="Reply in thread..." autocomplete="off">
+        <button type="submit">Reply</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="searchModal" class="modal hidden">
+    <div class="box">
+      <h2><span>Search results <span id="searchQ" class="muted"></span></span><button id="searchClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <div id="kbModal" class="modal hidden">
+    <div class="box">
+      <h2><span id="kbModalTitle">Article</span><button id="kbClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div id="kbView"></div>
+      <form id="kbForm" class="authform hidden">
+        <input type="hidden" id="kbId">
+        <label>Title<input id="kbTitle" maxlength="140" required></label>
+        <label>Problem<textarea id="kbProblem" rows="2"></textarea></label>
+        <label>Solution (steps)<textarea id="kbSolution" rows="7" required></textarea></label>
+        <label>Tags (comma separated)<input id="kbTags" placeholder="vpn, fortinet, timeout"></label>
+        <div class="actions" style="position:static"><button type="button" class="ghost" id="kbCancel">Cancel</button><button type="submit">Save article</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="meModal" class="modal hidden">
+    <div class="box">
+      <h2><span>My settings</span><button id="meClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div class="authtabs" style="margin-top:8px">
+        <button type="button" data-mt="profile" class="active">Profile</button><button type="button" data-mt="account">Email &amp; password</button><button type="button" data-mt="security">Security</button><button type="button" data-mt="ai">AI accounts</button><button type="button" data-mt="spotify">Spotify</button>
+      </div>
+      <section id="mt-profile" class="mt authform">
+        <div style="display:flex;gap:14px;align-items:center"><span id="mePhoto"></span><div><button type="button" class="small" id="mePhotoBtn">Upload photo</button> <button type="button" class="small ghost" id="mePhotoDel">Remove</button><div class="hint" style="margin-top:4px">PNG, JPG, GIF or WebP, up to 3 MB</div></div></div>
+        <label>Full name<input id="mName" maxlength="60"></label>
+        <label><span>Nickname <span class="opt">(shown in chat, optional)</span></span><input id="mNick" maxlength="30" placeholder="e.g. Chriz"></label>
+        <button type="button" id="mSaveProfile">Save name</button>
+        <hr>
+        <strong>About me</strong> <span class="opt">(shown on your profile card to all members)</span>
+        <label>Job title<input id="pTitle" maxlength="60" placeholder="e.g. Network Engineer"></label>
+        <label><span>Bio <span class="opt" id="pBioCount">0/300</span></span><textarea id="pBio" maxlength="300" rows="3" placeholder="What you work on, what people can ask you about…"></textarea></label>
+        <label>Skills <span class="opt">(comma separated)</span><input id="pSkills" placeholder="Fortinet, Cisco switching, Azure AD, Linux"></label>
+        <label>Certifications <span class="opt">(comma separated)</span><input id="pCerts" placeholder="CCNA, NSE4, AZ-104"></label>
+        <div class="two"><label>Phone / Viber<input id="pPhone" maxlength="30" placeholder="+63 917 000 0000"></label><label>City / site<input id="pLocation" maxlength="60" placeholder="Cebu City"></label></div>
+        <div class="two"><label>Working hours<input id="pHours" maxlength="60" placeholder="Mon-Fri 8:00-17:00"></label><label>Time zone<input id="pTz" maxlength="40" placeholder="Asia/Manila"></label></div>
+        <label>LinkedIn<input id="pLinkedin" placeholder="https://www.linkedin.com/in/…"></label>
+        <div class="two"><label>GitHub<input id="pGithub" placeholder="https://github.com/…"></label><label>Website<input id="pWebsite" placeholder="https://…"></label></div>
+        <div style="display:flex;gap:6px"><button type="button" id="mSaveAbout">Save profile</button><button type="button" class="ghost" id="mViewCard">Preview my card</button></div>
+        <hr>
+        <label>Username<input id="mUser" maxlength="20" autocapitalize="none"></label>
+        <label>Current password (to change username)<input id="mUserPw" type="password" autocomplete="current-password"></label>
+        <button type="button" class="ghost" id="mSaveUser">Change username</button>
+      </section>
+      <section id="mt-account" class="mt authform hidden">
+        <div id="mEmailNow" class="card"></div>
+        <label>New email address<input id="mEmail" type="email"></label>
+        <label>Current password<input id="mEmailPw" type="password" autocomplete="current-password"></label>
+        <button type="button" class="ghost" id="mSendEmail">Send code to new email</button>
+        <label>Code from the email<input id="mEmailCode" inputmode="numeric" maxlength="6"></label>
+        <button type="button" id="mConfirmEmail">Confirm email</button>
+        <hr>
+        <label>Current password<input id="mPwOld" type="password" autocomplete="current-password"></label>
+        <label>New password<input id="mPwNew" type="password" autocomplete="new-password"></label>
+        <label>Confirm new password<input id="mPwNew2" type="password" autocomplete="new-password"></label>
+        <button type="button" id="mSavePw">Change password</button>
+      </section>
+      <section id="mt-security" class="mt hidden">
+        <div class="card"><strong>2-step sign-in</strong><div class="muted">After your password, TEKI emails you a code. Protects your account if your password leaks.</div>
+          <div style="display:flex;gap:6px;margin-top:8px"><input id="m2faPw" type="password" placeholder="Current password" style="flex:1"><button type="button" class="small" id="m2faBtn">Turn on</button></div><div id="m2faState" class="muted" style="margin-top:4px"></div></div>
+        <div class="card"><strong>Where you're signed in</strong> <button type="button" class="small ghost" id="mRevoke" style="float:right">Sign out other devices</button><div id="mSessions"></div></div>
+        <div class="card"><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="mAdvDigest"> <span><strong>Daily security advisory email</strong><span class="muted" style="display:block">New vendor advisories (network, Microsoft/OS, KEV, cloud &amp; AI) once a day to your verified email.</span></span></label></div>
+        <div class="card"><strong>Recent account activity</strong><div id="mActivity" class="audit" style="max-height:180px;margin-top:6px"></div></div>
+      </section>
+      <section id="mt-ai" class="mt hidden">
+        <div class="muted" style="margin:4px 0 8px">Use your own AI vendor account in TEKI. Add your API key: TEKI tests it with the vendor, emails you a code to confirm it's you, then stores it encrypted. Your key answers only <b>your</b> questions in that vendor's channel; everyone else keeps using the team setup. Website logins (chatgpt.com, claude.ai) can't be used by other apps - you need an API key.</div>
+        <div id="mAi"></div>
+      </section>
+      <section id="mt-spotify" class="mt hidden"><div id="mSpotify" class="card"></div><div id="mSpApp" class="card"></div></section>
+      <p id="meMsg" class="hint" style="margin-top:10px"></p>
+    </div>
+  </div>
+
+  <div id="dashModal" class="modal hidden">
+    <div class="box dash">
+      <h2><span>🖥️ TEKI SUPPORT — Server Dashboard</span><span><button id="dashRefresh" class="small ghost" type="button">Refresh</button> <button id="dashClose" class="x" type="button" title="Close">&times;</button></span></h2>
+      <div id="dashStats" class="dstats"></div>
+      <div class="dgrid">
+        <section><h3>🚩 Reports <select id="repFilter"><option value="open">Open</option><option value="resolved">Resolved</option><option value="dismissed">Dismissed</option><option value="all">All</option></select></h3><div id="dashReportsList"></div></section>
+        <section><h3>👥 Members <input id="memSearch" type="search" placeholder="Search name, @username, email"></h3><div id="dashMembers"></div></section>
+      </div>
+      <h3>🛡️ Moderation log</h3><div id="dashLog" class="audit"></div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal hidden">
+    <div class="box pcard">
+      <h2><span>Profile</span><button id="pcClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div id="pcBody"></div>
+    </div>
+  </div>
+
+  <div id="modModal" class="modal hidden">
+    <div class="box">
+      <h2><span id="mmTitle">Moderate</span><button id="mmClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div id="mmBody"></div>
+    </div>
+  </div>
+
+  <div id="ticketModal" class="modal hidden">
+    <div class="box">
+      <h2><span id="tmTitle">Ticket</span><button id="tmClose" class="x" type="button" title="Close">&times;</button></h2>
+      <div id="tmInfo" class="muted"></div>
+      <div class="group"><div class="fields">
+        <label>Status<select id="tmStatus"></select></label>
+        <label>Priority<select id="tmPriority"><option>High</option><option>Normal</option><option>Low</option></select></label>
+        <label>Owner<select id="tmOwner"></select></label>
+        <label>Target close date<input id="tmDue" type="date"></label>
+      </div></div>
+      <div class="group"><h4>📅 Schedule the support</h4><div class="fields">
+        <label>Date and time<input id="tmAt" type="datetime-local"></label>
+        <label>Type<select id="tmMode"><option value="onsite">Onsite visit</option><option value="remote">Remote session</option></select></label>
+        <label>Location<input id="tmLoc" maxlength="120" placeholder="e.g. 3F server room"></label>
+        <label>Notes<input id="tmNotes" maxlength="300" placeholder="e.g. bring spare AP and ladder"></label>
+      </div><div style="display:flex;gap:6px;margin-top:8px"><a id="tmIcs" class="btn small ghost hidden" href="#">Add to calendar (.ics)</a><button type="button" class="small ghost" id="tmClearSched">Cancel appointment</button></div></div>
+      <p id="tmMsg" class="hint"></p>
+      <div class="actions" style="position:static"><button type="button" class="ghost" id="tmCloseTicket">Close ticket…</button><button type="button" id="tmSave">Save changes</button></div>
+    </div>
+  </div>
+
+  <div id="photoModal" class="modal hidden">
+    <div class="box" style="max-width:420px;text-align:center">
+      <h2 style="justify-content:center">Add your profile photo</h2>
+      <p class="muted">Help your teammates recognize you in chat and private messages.</p>
+      <div id="photoPreview" style="margin:12px 0"></div>
+      <div style="display:flex;gap:8px;justify-content:center"><button type="button" id="photoUpload">Upload photo</button><button type="button" class="ghost" id="photoLater">Later</button></div>
+    </div>
+  </div>
+
+  <div id="emojiPicker" class="picker hidden"></div>
+  <div id="toasts" class="toasts"></div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="box">
+      <h2>Connect AI agents &amp; services <button id="setClose" class="x" type="button" title="Close">&times;</button></h2>
+      <p class="muted">Saved to <code>prototype/.env</code> on the server and applied right away, no restart needed. Saved secrets are never shown again; leave a secret blank to keep it.</p>
+      <div id="setGroups"></div>
+      <div class="actions"><span id="setMsg" class="muted" style="margin-right:auto;align-self:center"></span><button id="setCancel" class="ghost" type="button">Close</button><button id="setSave" type="button">Save settings</button></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js?v=55"></script>
+</body>
+</html>

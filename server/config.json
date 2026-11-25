@@ -1,0 +1,257 @@
+{
+  "workspaceName": "TEKI SUPPORT",
+  "categories": [
+    {
+      "id": "forum",
+      "name": "Forum",
+      "hidden": true,
+      "channels": [
+        {
+          "id": "lobby",
+          "name": "lobby",
+          "topic": "Forum lobby: open chat for all TEKI SUPPORT members",
+          "icon": "🗣️"
+        }
+      ]
+    },
+    {
+      "name": "General",
+      "channels": [
+        {
+          "id": "general",
+          "name": "general",
+          "topic": "Team-wide chat and handovers",
+          "icon": "💬"
+        },
+        {
+          "id": "announcements",
+          "name": "announcements",
+          "topic": "News, maintenance windows, vendor updates",
+          "icon": "📢"
+        }
+      ]
+    },
+    {
+      "name": "AI Agent Vendors",
+      "channels": [
+        {
+          "id": "anthropic-claude",
+          "name": "anthropic-claude",
+          "topic": "Claude, Claude Code, Agent SDK, MCP",
+          "docs": "https://docs.claude.com",
+          "agent": {
+            "name": "Claude",
+            "handle": "claude",
+            "provider": "anthropic",
+            "autoReply": true
+          },
+          "icon": "🟠"
+        },
+        {
+          "id": "openai-chatgpt",
+          "name": "openai-chatgpt",
+          "topic": "ChatGPT Enterprise, Assistants / Agents API",
+          "docs": "https://platform.openai.com/docs",
+          "agent": {
+            "name": "ChatGPT",
+            "handle": "chatgpt",
+            "provider": "openai",
+            "autoReply": true
+          },
+          "icon": "🟢"
+        },
+        {
+          "id": "google-gemini",
+          "name": "google-gemini",
+          "topic": "Gemini, Vertex AI Agent Builder",
+          "docs": "https://cloud.google.com/vertex-ai/docs",
+          "agent": {
+            "name": "Gemini",
+            "handle": "gemini",
+            "provider": "gemini",
+            "autoReply": true
+          },
+          "icon": "🔷"
+        },
+        {
+          "id": "microsoft-copilot",
+          "name": "microsoft-copilot",
+          "topic": "Microsoft 365 Copilot, Copilot Studio",
+          "docs": "https://learn.microsoft.com/copilot",
+          "agent": {
+            "name": "Copilot",
+            "handle": "copilot",
+            "provider": "azure",
+            "autoReply": true
+          },
+          "icon": "🪟"
+        },
+        {
+          "id": "aws-bedrock-agents",
+          "name": "aws-bedrock-agents",
+          "topic": "Amazon Bedrock Agents",
+          "docs": "https://docs.aws.amazon.com/bedrock",
+          "agent": {
+            "name": "Bedrock",
+            "handle": "bedrock",
+            "provider": "bedrock",
+            "autoReply": true
+          },
+          "icon": "🟧"
+        },
+        {
+          "id": "salesforce-agentforce",
+          "name": "salesforce-agentforce",
+          "topic": "Agentforce, Einstein",
+          "docs": "https://help.salesforce.com",
+          "agent": {
+            "name": "Agentforce",
+            "handle": "agentforce",
+            "provider": "agentforce",
+            "autoReply": true
+          },
+          "icon": "☁️"
+        },
+        {
+          "id": "servicenow-now-assist",
+          "name": "servicenow-now-assist",
+          "topic": "Now Assist, AI Agents",
+          "docs": "https://docs.servicenow.com",
+          "agent": {
+            "name": "Now Assist",
+            "handle": "nowassist",
+            "provider": "servicenow",
+            "autoReply": true
+          },
+          "icon": "🟩"
+        },
+        {
+          "id": "xai-grok",
+          "name": "xai-grok",
+          "topic": "Grok (xAI): real-time reasoning and X data",
+          "docs": "https://docs.x.ai",
+          "agent": {
+            "name": "Grok",
+            "handle": "grok",
+            "provider": "xai",
+            "autoReply": true
+          },
+          "icon": "✖️"
+        },
+        {
+          "id": "superagi",
+          "name": "superagi",
+          "topic": "SuperAGI: open-source autonomous agents (connect your SuperAGI agent)",
+          "docs": "https://superagi.com",
+          "agent": {
+            "name": "SuperAGI",
+            "handle": "superagi",
+            "provider": "superagi",
+            "autoReply": true
+          },
+          "icon": "🤖"
+        },
+        {
+          "id": "teki-manager",
+          "name": "teki-manager",
+          "topic": "TEKI Manager: your private priorities from your own tasks and tickets",
+          "agent": {
+            "name": "TEKI Manager",
+            "handle": "manager",
+            "provider": "teki",
+            "autoReply": true
+          },
+          "icon": "🧭"
+        }
+      ]
+    },
+    {
+      "name": "Security",
+      "channels": [
+        {
+          "id": "security-advisories",
+          "name": "security-advisories",
+          "topic": "Vendor security advisories: network, Microsoft/OS, CISA KEV, NVD, cloud & AI (posted by TEKI Bot)",
+          "icon": "🛡️"
+        },
+        {
+          "id": "security-ops",
+          "name": "security-ops",
+          "topic": "Scans, alerts, incidents",
+          "icon": "🛡️"
+        },
+        {
+          "id": "threat-intel",
+          "name": "threat-intel",
+          "topic": "CVEs, advisories, IOCs",
+          "icon": "🕵️"
+        }
+      ]
+    }
+  ],
+  "statuses": [
+    "Available",
+    "Busy",
+    "On ticket",
+    "Researching",
+    "Writing report",
+    "Offline"
+  ],
+  "security": {
+    "nmapAllowedTargets": [
+      "127.0.0.1",
+      "localhost",
+      "scanme.nmap.org"
+    ],
+    "tools": [
+      {
+        "name": "Wazuh",
+        "use": "SIEM / XDR, endpoint alerts",
+        "url": "https://wazuh.com"
+      },
+      {
+        "name": "Greenbone / OpenVAS",
+        "use": "Vulnerability scanning",
+        "url": "https://www.greenbone.net"
+      },
+      {
+        "name": "Nmap",
+        "use": "Network discovery (/nmap in chat)",
+        "url": "https://nmap.org"
+      },
+      {
+        "name": "Suricata",
+        "use": "IDS / IPS",
+        "url": "https://suricata.io"
+      },
+      {
+        "name": "Zeek",
+        "use": "Network traffic analysis",
+        "url": "https://zeek.org"
+      },
+      {
+        "name": "TheHive + Cortex",
+        "use": "Incident case management",
+        "url": "https://strangebee.com/thehive"
+      },
+      {
+        "name": "MISP",
+        "use": "Threat intelligence sharing",
+        "url": "https://www.misp-project.org"
+      },
+      {
+        "name": "OWASP ZAP",
+        "use": "Web app security testing",
+        "url": "https://www.zaproxy.org"
+      },
+      {
+        "name": "Trivy",
+        "use": "Container / IaC scanning",
+        "url": "https://trivy.dev"
+      }
+    ]
+  },
+  "spotify": {
+    "defaultEmbed": "https://open.spotify.com/embed/playlist/37i9dQZF1DWZeKCadgRdKQ"
+  }
+}

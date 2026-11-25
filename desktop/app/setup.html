@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>TEKI SUPPORT - Setup</title>
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+<main class="card">
+  <header class="brand"><img src="icon.png" alt=""><div><b>TEKI</b><span>SUPPORT</span></div></header>
+  <h1>How will you use TEKI on this PC?</h1>
+  <p class="muted">You can change this later from the menu: TEKI &rsaquo; Change mode or server.</p>
+
+  <div class="choices">
+    <label class="choice"><input type="radio" name="mode" value="join" checked>
+      <div><b>Join my team's TEKI server</b><small>For members. TEKI runs on another PC (the server PC); this app connects to it.</small></div></label>
+    <label class="choice"><input type="radio" name="mode" value="host">
+      <div><b>Host the TEKI server on this PC</b><small>For the admin / server PC. Runs the server inside this app; teammates join this PC's address.</small></div></label>
+  </div>
+
+  <section id="join">
+    <label>Server address <small class="muted">(ask your admin - for example http://10.20.1.176:3000)</small>
+      <input id="url" placeholder="http://192.168.1.10:3000" autocomplete="off"></label>
+    <div class="row"><button id="test" class="ghost" type="button">Test connection</button><span id="testMsg" class="msg"></span></div>
+  </section>
+
+  <section id="host" hidden>
+    <label>Port <input id="port" type="number" min="1024" max="65535" value="3000"></label>
+    <label>Data folder <small class="muted">(accounts, chats, tickets, reports, settings)</small>
+      <div class="row"><input id="dataDir" readonly><button id="pick" class="ghost" type="button">Change...</button></div></label>
+    <p class="note">The first account you create becomes the admin. To bring your existing accounts and chats from the
+      V5.3 folder, use <b>Server &rsaquo; Import data from an old TEKI folder</b> after it starts.<br>
+      Stop any other TEKI server window (npm start) that uses the same port first.</p>
+  </section>
+
+  <div class="row end"><span id="err" class="msg bad"></span><button id="go" type="button">Continue</button></div>
+  <footer class="muted" id="ver"></footer>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
