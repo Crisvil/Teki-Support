@@ -1,0 +1,48 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.teki.support
+productName: TEKI SUPPORT
+copyright: TEKI SUPPORT
+files:
+  - filter:
+      - app/**/*
+      - server/**/*
+      - '!server/test/**'
+      - '!server/data/**'
+      - '!server/.env'
+      - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: TEKI-SUPPORT-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TEKI SUPPORT
+  deleteAppDataOnUninstall: false
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: build/icon.png
+  category: Network;Chat
+  maintainer: TEKI SUPPORT <teki@localhost>
+  synopsis: Chat group server for technical support engineers
+  artifactName: TEKI-SUPPORT-${version}-${arch}.${ext}
+  executableName: teki-support
+deb:
+  depends:
+    - libnotify4
+    - libxtst6
+    - libnss3
+publish:
+  - provider: generic
+    url: http://localhost:3000/downloads/
+electronVersion: 45.2.1
