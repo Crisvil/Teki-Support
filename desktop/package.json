@@ -5,7 +5,7 @@
   "description": "TEKI SUPPORT - chat group server for technical support engineers",
   "author": "TEKI SUPPORT <teki@localhost>",
   "homepage": "http://localhost:3000",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "main": "app/main.js",
   "scripts": {
     "start": "electron .",
@@ -15,14 +15,14 @@
   "dependencies": {
     "docx": "^9.0.0",
     "express": "^4.21.0",
-    "nodemailer": "^6.10.1",
+    "nodemailer": "^10.6.1",
     "pdfkit": "^0.15.0",
     "selfsigned": "^2.4.1",
     "socket.io": "^4.8.0"
   },
   "devDependencies": {
     "electron": "45.2.1",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.1"
   },
   "build": {
     "appId": "com.teki.support",
@@ -86,5 +86,9 @@
         "url": "http://localhost:3000/downloads/"
       }
     ]
+  },
+  "overrides": {
+    "minimatch": "11.0.9",
+    "@electron/universal": "3.0.6"
   }
 }
